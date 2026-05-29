@@ -1,0 +1,50 @@
+# Secrets — NEVER commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*secret*
+*credential*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Models / datasets / runtime data (too large / not source)
+*.safetensors
+*.pt
+*.bin
+*.ckpt
+*.gguf
+*.pth
+*.jsonl
+data/
+adapter/
+adapter_old/
+checkpoint-*/
+
+# Logs / OS / editor
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.obsidian/
+
+# Local Claude config + backups (never publish)
+.claude/settings.local.json
+*.rollback
+*.bak
+*.backup

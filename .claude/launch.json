@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "orchestrator",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "const{startApiServer}=require('./lib/api-server');startApiServer(3211);console.log('Web UI: http://localhost:3211')"],
+      "port": 3211
+    },
+    {
+      "name": "travelplan",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\Users\\oliver\\Desktop\\ProjectTravelPlan && npm run dev"],
+      "port": 3000
+    },
+    {
+      "name": "womensday",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\Users\\oliver\\Desktop\\HappyWomensDay && npx serve -l 3456 ."],
+      "port": 3456
+    },
+    {
+      "name": "airesume",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\Users\\oliver\\Desktop\\AIResume\\frontend && npx vite --port 5173"],
+      "port": 5173
+    },
+    {
+      "name": "scriptvault",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\Users\\oliver\\Desktop\\ScriptVault\\frontend && npx vite --port 5174"],
+      "port": 5174
+    }
+  ]
+}

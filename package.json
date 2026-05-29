@@ -1,0 +1,17 @@
+{
+  "name": "ai-orchestrator",
+  "version": "1.0.0",
+  "description": "Multi-AI Project Orchestrator",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "gray-matter": "^4.0.3"
+  }
+}

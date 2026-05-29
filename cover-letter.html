@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oliver Brantin — Cover Letter</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11.5pt;
+    line-height: 1.55;
+    color: #1a1a1a;
+    background: #f4f4f4;
+    padding: 40px 0;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 42px 50px 50px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+  }
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .page {
+      box-shadow: none;
+      padding: 36px 46px 40px;
+      width: 100%;
+      min-height: auto;
+    }
+  }
+  h1 {
+    font-size: 13pt;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #111;
+  }
+  p {
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .project {
+    margin-bottom: 13px;
+  }
+  .project-title {
+    font-weight: 600;
+    color: #111;
+  }
+  .project-stack {
+    font-weight: 400;
+    color: #555;
+    font-style: italic;
+  }
+  .greeting {
+    margin-bottom: 14px;
+  }
+  .closing {
+    margin-top: 20px;
+  }
+  .signature {
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  a {
+    color: #1a6bb5;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<p class="greeting">Hi,</p>
+
+<p>My name is Oliver Brantin, and I'm a full-stack developer graduating in June 2026 from Hogskolan Kristianstad, with a focus on full-stack development, AI/ML, and mobile applications. I'm reaching out because I'm passionate about building AI-powered products and would love to contribute to your team.</p>
+
+<p>Beyond my coursework, I've been building real AI systems from the ground up — not just calling APIs, but designing full architectures around them. Here are four projects that show what I bring:</p>
+
+<div class="project">
+  <p><span class="project-title">JARVIS — Local AI Voice Assistant</span> <span class="project-stack">(Python, Claude API, WebGL, Three.js, Ollama)</span><br>
+  I built a fully local AI assistant for Windows that listens, thinks, and speaks. It uses faster-whisper for local speech recognition, Kokoro for text-to-speech, Silero-VAD for voice detection, and Anthropic's Claude for reasoning with 13+ callable tools (app control, file operations, web search, system automation). It features a custom holographic orb UI rendered in real-time with GLSL shaders that reacts to the AI's voice, a 3D spaceship-style command center dashboard built with Three.js, and a full morning briefing routine. The whole system runs on my local machine with an RTX 5070 Ti — no cloud dependency for audio processing.</p>
+</div>
+
+<div class="project">
+  <p><span class="project-title">AI Orchestrator — Multi-AI Development Platform</span> <span class="project-stack">(Electron, Node.js, Proxima REST API, Canvas API)</span><br>
+  I built a desktop application that orchestrates multiple AI tools — Claude Code, Cursor, ChatGPT, and Aider — into a unified development workflow. The system features smart project scaffolding that analyzes project descriptions to auto-generate relevant AI commands and conventions, an iterative plan generation phase powered by ChatGPT via a REST gateway, and an AI-to-AI handoff system using shared metadata so each tool picks up where the last one left off. It routes commands to the best AI for each job, manages project context across tools, and wraps it all in a custom JARVIS-themed UI with real-time canvas particle animations. This project reflects how I think about AI — not as a single tool, but as composable components in a larger system.</p>
+</div>
+
+<div class="project">
+  <p><span class="project-title">Learning Path Generator — Fine-Tuned LLM for Career Coaching</span> <span class="project-stack">(PyTorch, LoRA, FastAPI)</span><br>
+  I fine-tuned a language model using LoRA (parameter-efficient fine-tuning) to generate personalized career learning paths. The system includes a training pipeline with checkpoint resumption, a FastAPI backend serving predictions, and semantic similarity evaluation. This project taught me hands-on ML engineering — training, quantization, serving, and evaluation — not just prompt engineering.</p>
+</div>
+
+<div class="project">
+  <p><span class="project-title">SmartSolutions — SaaS Platform for Small Businesses</span> <span class="project-stack">(Next.js, React, PostgreSQL, Stripe)</span><br>
+  A subscription-based platform where small business owners can pick and pay for individual tools — expense tracking, shift scheduling, invoicing, and more. Built with Next.js 16, TypeScript, Prisma ORM, Stripe subscriptions, and NextAuth. It showed me how AI features fit into real products that people pay for.</p>
+</div>
+
+<p>What sets me apart from most junior developers is 10 years of leadership experience from managing teams and departments at Willys (Axfood Group). I know how to own problems, communicate clearly, and ship things that work — not just write code.</p>
+
+<p>I'd love to discuss how my hands-on AI experience and product-building mindset could add value to your team. I've attached my resume and I'm happy to demo any of these projects. Every project I have built is available to view on my LinkedIn: <a href="https://www.linkedin.com/in/oliver-brantin-24b2383a9/">linkedin.com/in/oliver-brantin</a>. I can also open up GitHub repos for you to view.</p>
+
+<p class="closing">Best regards,</p>
+<p class="signature">Oliver Brantin</p>
+
+</div>
+</body>
+</html>

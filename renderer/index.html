@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Orchestrator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <!-- Title Bar -->
+  <div id="titlebar">
+    <div id="titlebar-drag">
+      <span class="titlebar-dot"></span>
+      <span class="titlebar-dot"></span>
+      <span class="titlebar-title">AI ORCHESTRATOR</span>
+    </div>
+    <div id="titlebar-buttons">
+      <button class="tb-btn" id="btn-minimize">&#x2013;</button>
+      <button class="tb-btn tb-close" id="btn-close">&#x2715;</button>
+    </div>
+  </div>
+
+  <!-- Screen: Home -->
+  <div id="screen-home" class="screen active">
+    <div class="home-center">
+      <button id="btn-new-project" class="glow-btn">
+        <span class="glow-btn-icon">+</span>
+        <span>NEW PROJECT</span>
+      </button>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span>RECENT PROJECTS</span>
+      </div>
+      <div id="projects-list" class="projects-list"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">STATUS</div>
+      <div id="status-panel" class="status-panel">
+        <div class="status-item"><span class="status-dot" id="st-cursor"></span> Cursor</div>
+        <div class="status-item"><span class="status-dot" id="st-claude"></span> Claude Code</div>
+        <div class="status-item"><span class="status-dot" id="st-chatgpt"></span> ChatGPT</div>
+        <div class="status-item"><span class="status-dot" id="st-proxima"></span> Proxima</div>
+        <div class="status-item"><span class="status-dot" id="st-aider"></span> Aider</div>
+        <div class="status-item"><span class="status-dot" id="st-obsidian"></span> Obsidian</div>
+      </div>
+    </div>
+
+    <div class="section" id="vault-health-section">
+      <div class="section-header">
+        <span>OBSIDIAN VAULT</span>
+        <button class="vault-health-btn" id="btn-open-vault-browser" title="Open vault browser">BROWSE</button>
+      </div>
+      <div id="vault-health-panel" class="vault-health-panel">
+        <div class="vault-health-loading">Checking vault...</div>
+      </div>
+    </div>
+
+    <div id="active-project-indicator" class="active-project-indicator" style="display: none;"></div>
+
+    <div class="cmd-bar">
+      <span class="cmd-prompt">&gt;</span>
+      <input type="text" id="cmd-input" placeholder="Type a command... (try 'help')" spellcheck="false" autocomplete="off">
+    </div>
+
+    <button id="btn-help" class="help-btn" title="Quick Commands Reference">?</button>
+  </div>
+
+  <!-- Screen: New Project -->
+  <div id="screen-new" class="screen">
+    <button class="back-btn" id="btn-back">&larr; BACK</button>
+    <h2 class="screen-title">CREATE NEW PROJECT</h2>
+
+    <div class="form-group">
+      <label>Project Name</label>
+      <input type="text" id="inp-name" placeholder="my-awesome-app" spellcheck="false">
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <div class="input-row">
+        <input type="text" id="inp-desc" placeholder="A brief description of the project" spellcheck="false">
+        <button class="browse-btn expand-btn" id="btn-expand-desc" title="Write a detailed project brief">+</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Location</label>
+      <div class="input-row">
+        <input type="text" id="inp-location" value="C:\Users\oliver\Desktop" spellcheck="false" readonly>
+        <button class="browse-btn" id="btn-browse">...</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Tech Stack</label>
+      <div class="stack-options">
+        <button class="stack-btn selected" data-stack="Python">Python</button>
+        <button class="stack-btn" data-stack="Node.js">Node.js</button>
+        <button class="stack-btn" data-stack="React + Node.js">React + Node</button>
+        <button class="stack-btn" data-stack="Python + React">Python + React</button>
+        <button class="stack-btn" data-stack="Electron + Node.js">Electron</button>
+        <button class="stack-btn" data-stack="Electron + React + Python">Electron Full</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Launch After Creation</label>
+      <div class="launch-options">
+        <label class="check-label"><input type="checkbox" id="chk-cursor" checked> Cursor</label>
+        <label class="check-label"><input type="checkbox" id="chk-claude" checked> Claude Code</label>
+        <label class="check-label"><input type="checkbox" id="chk-chatgpt"> ChatGPT</label>
+        <label class="check-label"><input type="checkbox" id="chk-proxima"> Proxima</label>
+      </div>
+    </div>
+
+    <button id="btn-create" class="glow-btn create-btn">
+      <span>CREATE PROJECT</span>
+    </button>
+    <div id="create-status" class="create-status"></div>
+  </div>
+
+  <!-- Modal: Quick Commands -->
+  <div id="modal-commands" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>QUICK COMMANDS REFERENCE</span>
+        <button class="modal-close" id="btn-modal-close">&times;</button>
+      </div>
+      <input type="text" id="cmd-search" class="cmd-search" placeholder="Search commands..." spellcheck="false">
+      <div id="commands-list" class="commands-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Expand Description -->
+  <div id="modal-expand" class="modal">
+    <div class="modal-content expand-modal-content">
+      <div class="modal-header">
+        <span>DETAILED PROJECT BRIEF</span>
+        <button class="modal-close" id="btn-expand-close">&times;</button>
+      </div>
+      <div class="expand-body">
+        <div class="expand-hint">Write a detailed description of your project. Be specific about features, user flows, and goals. ChatGPT will use this to craft a perfect execution plan.</div>
+        <textarea id="inp-desc-expanded" class="expand-textarea" placeholder="Describe your project in detail...&#10;&#10;What is the app?&#10;Who are the users?&#10;What are the core features?&#10;What should the AI do?&#10;Any specific requirements or constraints?&#10;What makes this project unique?" spellcheck="false"></textarea>
+        <div class="expand-footer">
+          <span class="expand-counter" id="desc-counter">0 chars</span>
+          <button class="glow-btn expand-save-btn" id="btn-expand-save">SAVE BRIEF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen: Plan Phase -->
+  <div id="screen-plan" class="screen">
+    <button class="back-btn" id="btn-plan-back">&larr; BACK TO CREATE</button>
+    <h2 class="screen-title">PLAN PHASE — CHATGPT</h2>
+
+    <div class="plan-info">
+      <span class="plan-project-name" id="plan-project-name"></span>
+      <span class="plan-status" id="plan-status">Generating plan with ChatGPT...</span>
+    </div>
+
+    <div class="plan-chat" id="plan-chat">
+      <!-- Messages populate here -->
+    </div>
+
+    <div class="plan-input-bar">
+      <span class="cmd-prompt">&gt;</span>
+      <input type="text" id="plan-input" placeholder="Give feedback, ask changes, or type 'accept' to finalize..." spellcheck="false" autocomplete="off">
+    </div>
+
+    <div class="plan-actions" id="plan-actions-bar">
+      <button class="glow-btn plan-copy-btn" id="btn-copy-prompt" style="display:none;">
+        <span>COPY PROMPT</span>
+      </button>
+      <button class="glow-btn plan-research-btn" id="btn-plan-research">
+        <span>RESEARCH DATA</span>
+      </button>
+      <button class="glow-btn plan-accept-btn" id="btn-accept-plan">
+        <span>ACCEPT PLAN &amp; BUILD</span>
+      </button>
+    </div>
+
+    <!-- Research Phase (appears after plan acceptance) -->
+    <div id="research-phase" class="research-phase" style="display:none;">
+      <div class="research-phase-header">
+        <span class="research-phase-title">RESEARCH PHASE</span>
+        <span class="research-phase-status" id="research-phase-status">Generating research plan...</span>
+      </div>
+      <div id="research-topics-list" class="research-topics-list">
+        <!-- Topics populate here -->
+      </div>
+      <div class="research-phase-actions">
+        <button class="glow-btn research-select-all-btn" id="btn-research-select-all">
+          <span>SELECT ALL</span>
+        </button>
+        <button class="glow-btn research-execute-btn" id="btn-research-execute">
+          <span>RESEARCH SELECTED</span>
+        </button>
+        <button class="glow-btn research-skip-btn" id="btn-research-skip">
+          <span>SKIP &rarr; BUILD</span>
+        </button>
+      </div>
+      <div id="research-progress" class="research-progress" style="display:none;">
+        <div class="research-progress-bar">
+          <div class="research-progress-fill" id="research-progress-fill"></div>
+        </div>
+        <div class="research-progress-text" id="research-progress-text">0 / 0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen: Build Dashboard -->
+  <div id="screen-dashboard" class="screen">
+    <div class="dash-header">
+      <button class="back-btn" id="btn-dash-back">&larr; BACK</button>
+      <div class="dash-header-info">
+        <h2 class="screen-title" id="dash-project-name">PROJECT NAME</h2>
+        <span class="dash-subtitle" id="dash-subtitle">Build in progress...</span>
+      </div>
+      <button class="dash-template-btn" id="btn-save-template" style="display:none;">SAVE AS TEMPLATE</button>
+    </div>
+
+    <!-- Phase Indicator (hidden if no phases) -->
+    <div class="dash-phase-indicator" id="dash-phase-indicator" style="display:none;">
+      <div class="dash-phase-info">
+        <span class="dash-phase-label" id="dash-phase-label">PHASE 1</span>
+        <span class="dash-phase-name" id="dash-phase-name">—</span>
+      </div>
+      <div class="dash-phase-dots" id="dash-phase-dots"></div>
+      <button class="dash-auto-btn" id="btn-auto-mode">AUTO</button>
+      <button class="dash-phase-next-btn" id="btn-phase-next" style="display:none;">NEXT PHASE &rarr;</button>
+    </div>
+
+    <div class="dash-progress-section">
+      <div class="dash-progress-bar-container">
+        <div class="dash-progress-bar">
+          <div class="dash-progress-fill" id="dash-progress-fill"></div>
+        </div>
+        <span class="dash-progress-pct" id="dash-progress-pct">0%</span>
+      </div>
+      <div class="dash-counts">
+        <div class="dash-count-item dash-count-completed">
+          <span class="dash-count-num" id="dash-count-completed">0</span>
+          <span class="dash-count-label">COMPLETED</span>
+        </div>
+        <div class="dash-count-item dash-count-progress">
+          <span class="dash-count-num" id="dash-count-inprogress">0</span>
+          <span class="dash-count-label">IN PROGRESS</span>
+        </div>
+        <div class="dash-count-item dash-count-ready">
+          <span class="dash-count-num" id="dash-count-ready">0</span>
+          <span class="dash-count-label">READY</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-tools" id="dash-tools">
+      <div class="dash-tool-item"><span class="status-dot" id="dash-st-cursor"></span> Cursor</div>
+      <div class="dash-tool-item"><span class="status-dot" id="dash-st-claude"></span> Claude Code</div>
+      <button class="dash-vault-btn" id="btn-dash-vault" title="View Obsidian notes for this project">VAULT</button>
+      <select class="dash-vault-mode" id="dash-vault-mode" title="Vault access mode for Claude Code">
+        <option value="auto">AUTO</option>
+        <option value="nexus">NEXUS</option>
+        <option value="mcp">CLAUDE MCP</option>
+        <option value="manual">MANUAL</option>
+      </select>
+      <div class="dash-tools-sep"></div>
+      <div class="dash-usage" id="dash-usage">
+        <span class="dash-usage-item">ChatGPT: <span id="dash-usage-chatgpt">0</span></span>
+        <span class="dash-usage-item">Claude: <span id="dash-usage-claude">0</span></span>
+        <span class="dash-usage-item">Perplexity: <span id="dash-usage-perplexity">0</span></span>
+      </div>
+    </div>
+
+    <div class="dash-body">
+      <div class="dash-panel dash-tasks-panel">
+        <div class="dash-panel-header">TASKS</div>
+        <div class="dash-task-list" id="dash-task-list"></div>
+      </div>
+      <div class="dash-panel dash-log-panel">
+        <div class="dash-panel-header">ACTIVITY LOG</div>
+        <div class="dash-log" id="dash-log"></div>
+      </div>
+    </div>
+
+    <div class="cmd-bar">
+      <span class="cmd-prompt">&gt;</span>
+      <input type="text" id="dash-cmd-input" placeholder="Type a command..." spellcheck="false" autocomplete="off">
+    </div>
+  </div>
+
+  <!-- Screen: Vault Browser -->
+  <div id="screen-vault" class="screen">
+    <div class="dash-header">
+      <button class="back-btn" id="btn-vault-back">&larr; BACK</button>
+      <h2 class="screen-title">OBSIDIAN VAULT</h2>
+      <button class="dash-template-btn" id="btn-vault-open-obsidian">OPEN IN OBSIDIAN</button>
+    </div>
+
+    <div class="vault-nav" id="vault-nav">
+      <button class="vault-nav-btn active" data-folder="01-Projects">Projects</button>
+      <button class="vault-nav-btn" data-folder="02-Patterns">Patterns</button>
+      <button class="vault-nav-btn" data-folder="02-Skills">Skills</button>
+      <button class="vault-nav-btn" data-folder="04-ADRs">ADRs</button>
+      <button class="vault-nav-btn" data-folder="05-Debug-Playbooks">Debug</button>
+      <button class="vault-nav-btn" data-folder="06-Research">Research</button>
+      <button class="vault-nav-btn" data-folder="08-Archive">Archive</button>
+      <button class="vault-nav-btn" data-folder="00-Inbox">Inbox</button>
+    </div>
+
+    <div class="vault-search-bar">
+      <span class="cmd-prompt">&gt;</span>
+      <input type="text" id="vault-search-input" placeholder="Search vault..." spellcheck="false" autocomplete="off">
+    </div>
+
+    <div class="vault-content">
+      <div class="vault-note-list" id="vault-note-list">
+        <div class="vault-empty">Select a folder or search to browse notes</div>
+      </div>
+      <div class="vault-preview" id="vault-preview">
+        <div class="vault-empty">Select a note to preview</div>
+      </div>
+    </div>
+
+    <div class="vault-actions">
+      <button class="glow-btn" id="btn-vault-new-note">NEW NOTE</button>
+      <button class="glow-btn" id="btn-vault-bundle">CREATE BUNDLE</button>
+      <button class="glow-btn" id="btn-vault-capture">QUICK CAPTURE</button>
+    </div>
+  </div>
+
+  <!-- Modal: Research Data -->
+  <div id="modal-research" class="modal">
+    <div class="modal-content research-modal-content">
+      <div class="modal-header">
+        <span>RESEARCH DATA</span>
+        <button class="modal-close" id="btn-research-close">&times;</button>
+      </div>
+      <div class="research-body">
+        <div class="form-group">
+          <label>TOPIC / QUERY</label>
+          <input type="text" id="research-topic" placeholder="e.g. top 20 sushi restaurants in London with ratings" spellcheck="false">
+        </div>
+        <div class="form-group">
+          <label>JSON SCHEMA (optional — guides the output structure)</label>
+          <textarea id="research-schema" class="research-schema-input" placeholder='e.g. { "name": "", "address": "", "rating": 0, "cuisine": "", "priceRange": "" }' spellcheck="false"></textarea>
+        </div>
+        <div class="form-group">
+          <label>MODE</label>
+          <div class="research-modes">
+            <button class="research-mode-btn selected" data-mode="quick">QUICK (ChatGPT)</button>
+            <button class="research-mode-btn" data-mode="deep">DEEP (Perplexity)</button>
+          </div>
+          <div class="research-mode-hint">Quick = ChatGPT training data, instant. Deep = live web search via Perplexity, slower but current.</div>
+        </div>
+        <div class="research-actions">
+          <button class="glow-btn research-go-btn" id="btn-research-go">FETCH DATA</button>
+        </div>
+        <div id="research-status" class="research-status"></div>
+        <pre id="research-result" class="research-result"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Sync Status -->
+  <div id="modal-sync" class="modal">
+    <div class="modal-content sync-modal-content">
+      <div class="modal-header">
+        <span>PROJECT STATUS — SYNC</span>
+        <button class="modal-close" id="btn-sync-close">&times;</button>
+      </div>
+      <div class="sync-body">
+        <div class="sync-section">
+          <div class="sync-section-title">TASKS</div>
+          <pre id="sync-tasks" class="sync-content"></pre>
+        </div>
+        <div class="sync-section">
+          <div class="sync-section-title">ACTIVITY LOG</div>
+          <pre id="sync-log" class="sync-content"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="particles.js"></script>
+  <script src="web-bridge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
